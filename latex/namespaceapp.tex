@@ -1,0 +1,45 @@
+\doxysection{app Namespace Reference}
+\hypertarget{namespaceapp}{}\label{namespaceapp}\index{app@{app}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{namespaceapp_abc76fc6b0db7fa1b2bb30c2f83a35ce6}\label{namespaceapp_abc76fc6b0db7fa1b2bb30c2f83a35ce6} 
+{\bfseries add\+\_\+security\+\_\+headers} (response)
+\item 
+\Hypertarget{namespaceapp_a149eb92716c1084a935e04a8d95f7347}\label{namespaceapp_a149eb92716c1084a935e04a8d95f7347} 
+{\bfseries index} ()
+\item 
+\Hypertarget{namespaceapp_a00684baf9fb6c64e4a053038109df5b5}\label{namespaceapp_a00684baf9fb6c64e4a053038109df5b5} 
+{\bfseries metrics} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{namespaceapp_a675b4ea702c13dc4b8c05f985a25b496}\label{namespaceapp_a675b4ea702c13dc4b8c05f985a25b496} 
+{\bfseries app} = Flask(\+\_\+\+\_\+name\+\_\+\+\_\+)
+\item 
+\Hypertarget{namespaceapp_a48a1184435b6a74acfc63b042329a20f}\label{namespaceapp_a48a1184435b6a74acfc63b042329a20f} 
+{\bfseries REQUEST\+\_\+\+COUNT} = Counter("{}http\+\_\+requests\+\_\+total"{}, "{}Total de peticiones HTTP"{}, \+["{}method"{}, "{}endpoint"{}, "{}status"{}]\+)
+\item 
+\Hypertarget{namespaceapp_a73a46395aff8774bc7f9b0755edf4b50}\label{namespaceapp_a73a46395aff8774bc7f9b0755edf4b50} 
+{\bfseries XSS\+\_\+\+ATTEMPTS} = Counter("{}security\+\_\+xss\+\_\+attempts\+\_\+total"{}, "{}Intentos de XSS bloqueados en el parámetro input"{})
+\item 
+\Hypertarget{namespaceapp_a145ae14ec58776f2e4fa48425ed1ec5f}\label{namespaceapp_a145ae14ec58776f2e4fa48425ed1ec5f} 
+{\bfseries bind\+\_\+host} = os.\+getenv("{}APP\+\_\+\+HOST"{}, "{}127.\+0.\+0.\+1"{})
+\item 
+\Hypertarget{namespaceapp_a7fa7c11c7474c128736b1d34b15a0d5e}\label{namespaceapp_a7fa7c11c7474c128736b1d34b15a0d5e} 
+{\bfseries host}
+\item 
+\Hypertarget{namespaceapp_ae996542be63ac459a38531f7c2dd0a49}\label{namespaceapp_ae996542be63ac459a38531f7c2dd0a49} 
+{\bfseries port}
+\item 
+\Hypertarget{namespaceapp_ab4a362027d4aa3246e0e0f57ebf177b0}\label{namespaceapp_ab4a362027d4aa3246e0e0f57ebf177b0} 
+{\bfseries debug}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file app.py
+@brief Aplicación web Flask mitigada contra XSS Reflejado (CWE-79) y bind inseguro (CWE-605).
+\end{DoxyVerb}
+ 
