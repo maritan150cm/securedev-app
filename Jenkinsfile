@@ -23,5 +23,19 @@ pipeline {
                 sh 'sleep 4 && curl -s "http://securedev-app:5000/?input=SecureDev" | grep SecureDev'
             }
         }
+        stage('Pruebas OWASP ZAP') {
+            steps {
+                echo '=== Etapa 4: Escaneo Dinamico Automatizado (OWASP ZAP) ==='
+                sh 'mkdir -p zap-reports && chmod 777 zap-reports'
+                sh '''
+                docker run --rm --network devsecops-net \
+                  -v $(pwd)/zap-reports:/zap/wrk/:rw \
+                  ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+                  -t "http://securedev-app:5000/?input=test" \
+                  -r zap_report.html || true
+                '''
+                archiveArtifacts artifacts: 'zap-reports/zap_report.html', allowEmptyArchive: true
+            }
+        }
     }
 }
